@@ -14,7 +14,6 @@ function createCounter() {
     
     const valueDisplay = document.createElement('div');
     valueDisplay.id = 'value';
-    valueDisplay.textContent = '0';
     
     const buttonsContainer = document.createElement('div');
     buttonsContainer.className = 'buttons';
@@ -41,28 +40,41 @@ function createCounter() {
     
     // Footer
     const footer = document.createElement('p');
-    footer.style.marginTop = '30px';
-    footer.style.color = '#666';
-    footer.style.fontSize = '0.9rem';
-    footer.textContent = 'Start2Impact - Progetto JavaScript (Counter) di Andrea D\'Ambrosio';
+    footer.className = 'footer';
+    footer.textContent = 'Realizzato da Andrea D\'Ambrosio - Progetto Counter Start2Impact';
     container.appendChild(footer);
     
     app.appendChild(container);
     
     let counterValue = 0;
     
+    // Carico il valore salvato se esiste
+    const savedValue = localStorage.getItem('counterValue');
+    if (savedValue !== null) {
+        counterValue = parseInt(savedValue, 10);
+    }
+    
+    // Funzione per aggiornare il display e salvare
+    function updateDisplay() {
+        valueDisplay.textContent = counterValue;
+        localStorage.setItem('counterValue', counterValue);
+    }
+    
+    // Mostro subito il valore caricato
+    updateDisplay();
+    
     incrementBtn.addEventListener('click', function() {
         counterValue++;
-        valueDisplay.textContent = counterValue;
+        updateDisplay();
     });
     
     decrementBtn.addEventListener('click', function() {
         counterValue--;
-        valueDisplay.textContent = counterValue;
+        updateDisplay();
     });
     
     resetBtn.addEventListener('click', function() {
         counterValue = 0;
-        valueDisplay.textContent = counterValue;
+        updateDisplay();
     });
 }
